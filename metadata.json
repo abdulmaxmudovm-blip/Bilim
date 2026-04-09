@@ -1,0 +1,7 @@
+{
+  "name": "Remix: LingoJoy - Til O\u0027rganish",
+  "description": "Ingliz va Turk tillarini noldan qiziqarli va quvnoq usulda o\u0027rganish platformasi.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
