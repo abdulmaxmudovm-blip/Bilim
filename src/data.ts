@@ -21,7 +21,52 @@ export interface Exercise {
   options: string[];
   correctAnswer: string;
   language: 'en' | 'tr' | 'it';
+  difficulty: 'easy' | 'medium' | 'hard';
 }
+
+export interface Book {
+  id: string;
+  title: string;
+  author: string;
+  price: string;
+  image: string;
+  description: string;
+  language: 'en' | 'tr' | 'it';
+  link: string;
+}
+
+export const books: Book[] = [
+  {
+    id: 'b-en-1',
+    title: 'English Grammar in Use',
+    author: 'Raymond Murphy',
+    price: '85,000 so\'m',
+    image: 'https://m.media-amazon.com/images/I/812u8mS6S+L.jpg',
+    description: 'Ingliz tili grammatikasini o\'rganish uchun dunyodagi eng mashhur qo\'llanma. PDF formatida yuklab olish va onlayn o\'qish imkoniyati.',
+    language: 'en',
+    link: 'https://ia801504.us.archive.org/15/items/EnglishGrammarInUseIntermediateRaymondMurphy/English%20Grammar%20in%20Use%20Intermediate%20-%20Raymond%20Murphy.pdf',
+  },
+  {
+    id: 'b-tr-1',
+    title: 'Yabancılar İçin Türkçe',
+    author: 'Istanbul University',
+    price: '120,000 so\'m',
+    image: 'https://m.media-amazon.com/images/I/51R5-37-37L.jpg',
+    description: 'Turk tilini chet tili sifatida o\'rganuvchilar uchun mukammal darslik to\'plami. A1 darajasi uchun PDF qo\'llanma.',
+    language: 'tr',
+    link: 'https://yunus.hacettepe.edu.tr/~tomer/dosyalar/yabancilar_icin_turkce_a1.pdf',
+  },
+  {
+    id: 'b-it-1',
+    title: 'Matematika 1-qism',
+    author: 'Mirza Axmedov',
+    price: '45,000 so\'m',
+    image: 'https://kitobxon.com/img_knigi/2456.jpg',
+    description: 'Matematika asoslarini mukammal o\'rganish va mantiqiy fikrlashni rivojlantirish uchun darslik.',
+    language: 'it',
+    link: 'https://n.ziyouz.com/books/darsliklar/5-sinf/Matematika.%201-qism%20(M.Axmedov%20va%20b.).pdf',
+  },
+];
 
 export const lessons: Lesson[] = [
   // English Lessons
@@ -165,17 +210,17 @@ export const funFacts: FunFact[] = [
   },
   {
     id: 'f-it-1',
-    content: 'Dunyodagi birinchi dasturchi ayol kishi bo\'lgan - Ada Lavleys.',
+    content: 'Nol (0) soni qadimgi Hindistonda ixtiro qilingan.',
     language: 'it',
   },
   {
     id: 'f-it-2',
-    content: 'Python dasturlash tili nomi ilon emas, balki "Monty Python" komediya guruhi sharafiga qo\'yilgan.',
+    content: 'Pifagor teoremasi dunyodagi eng mashhur matematik formulalardan biridir.',
     language: 'it',
   },
   {
     id: 'f-it-3',
-    content: 'Internetdagi birinchi veb-sayt hali ham onlayn: info.cern.ch',
+    content: 'Arximed "Evrika!" deb qichqirib, suvning ko\'tarilish qonunini kashf qilgan.',
     language: 'it',
   },
 ];
@@ -188,6 +233,7 @@ export const exercises: Exercise[] = [
     options: ['Olma', 'Anor', 'Behi', 'Uzum'],
     correctAnswer: 'Olma',
     language: 'en',
+    difficulty: 'easy',
   },
   {
     id: 'e2',
@@ -195,6 +241,7 @@ export const exercises: Exercise[] = [
     options: ['Goodbye', 'Hello', 'Apple', 'Book'],
     correctAnswer: 'Hello',
     language: 'en',
+    difficulty: 'easy',
   },
   {
     id: 'e3',
@@ -202,6 +249,7 @@ export const exercises: Exercise[] = [
     options: ['Daftar', 'Qalam', 'Kitob', 'Ruchka'],
     correctAnswer: 'Kitob',
     language: 'en',
+    difficulty: 'easy',
   },
   {
     id: 'e4',
@@ -209,6 +257,7 @@ export const exercises: Exercise[] = [
     options: ['Fire', 'Water', 'Earth', 'Air'],
     correctAnswer: 'Water',
     language: 'en',
+    difficulty: 'easy',
   },
   {
     id: 'e5',
@@ -216,6 +265,7 @@ export const exercises: Exercise[] = [
     options: ['Qizil', 'Sariq', 'Ko\'k', 'Yashil'],
     correctAnswer: 'Sariq',
     language: 'en',
+    difficulty: 'easy',
   },
   {
     id: 'e6',
@@ -223,6 +273,7 @@ export const exercises: Exercise[] = [
     options: ['Ona', 'Ota', 'Aka', 'Uka'],
     correctAnswer: 'Ota',
     language: 'en',
+    difficulty: 'easy',
   },
   {
     id: 'e7',
@@ -230,6 +281,7 @@ export const exercises: Exercise[] = [
     options: ['Yurish', 'Yugurish', 'Sakrash', 'O\'tirish'],
     correctAnswer: 'Yugurish',
     language: 'en',
+    difficulty: 'easy',
   },
   {
     id: 'e-en-8',
@@ -237,6 +289,7 @@ export const exercises: Exercise[] = [
     options: ['Telefon', 'Kompyuter', 'Televizor', 'Radio'],
     correctAnswer: 'Kompyuter',
     language: 'en',
+    difficulty: 'easy',
   },
   {
     id: 'e-en-9',
@@ -244,6 +297,7 @@ export const exercises: Exercise[] = [
     options: ['Carrot', 'Banana', 'Potato', 'Onion'],
     correctAnswer: 'Banana',
     language: 'en',
+    difficulty: 'easy',
   },
   {
     id: 'e-en-10',
@@ -251,7 +305,89 @@ export const exercises: Exercise[] = [
     options: ['Qora', 'Oq', 'Yashil', 'Ko\'k'],
     correctAnswer: 'Yashil',
     language: 'en',
+    difficulty: 'easy',
   },
+  {
+    id: 'e-en-11',
+    question: 'Choose the correct sentence:',
+    options: ['I has a cat', 'I have a cat', 'I is a cat', 'I having a cat'],
+    correctAnswer: 'I have a cat',
+    language: 'en',
+    difficulty: 'medium',
+  },
+  {
+    id: 'e-en-12',
+    question: 'What is the past tense of "Go"?',
+    options: ['Went', 'Gone', 'Goes', 'Going'],
+    correctAnswer: 'Went',
+    language: 'en',
+    difficulty: 'medium',
+  },
+  {
+    id: 'e-en-13',
+    question: 'Which word is a synonym of "Happy"?',
+    options: ['Sad', 'Angry', 'Joyful', 'Tired'],
+    correctAnswer: 'Joyful',
+    language: 'en',
+    difficulty: 'medium',
+  },
+  {
+    id: 'e-en-14',
+    question: 'What is the opposite of "Big"?',
+    options: ['Huge', 'Large', 'Small', 'Tall'],
+    correctAnswer: 'Small',
+    language: 'en',
+    difficulty: 'easy',
+  },
+  {
+    id: 'e-en-15',
+    question: 'Identify the adjective in: "The blue sky is beautiful."',
+    options: ['Sky', 'Is', 'Blue', 'The'],
+    correctAnswer: 'Blue',
+    language: 'en',
+    difficulty: 'medium',
+  },
+  {
+    id: 'e-en-16',
+    question: 'Complete the idiom: "Piece of ____"',
+    options: ['Cake', 'Bread', 'Pie', 'Candy'],
+    correctAnswer: 'Cake',
+    language: 'en',
+    difficulty: 'hard',
+  },
+  {
+    id: 'e-en-17',
+    question: 'What does "Break a leg" mean?',
+    options: ['Get injured', 'Good luck', 'Dance well', 'Run fast'],
+    correctAnswer: 'Good luck',
+    language: 'en',
+    difficulty: 'hard',
+  },
+  {
+    id: 'e-en-18',
+    question: 'Which of these is a "conjunction"?',
+    options: ['And', 'Quickly', 'House', 'Very'],
+    correctAnswer: 'And',
+    language: 'en',
+    difficulty: 'medium',
+  },
+  {
+    id: 'e-en-19',
+    question: 'What is the plural of "Child"?',
+    options: ['Childs', 'Children', 'Childrens', 'Childes'],
+    correctAnswer: 'Children',
+    language: 'en',
+    difficulty: 'medium',
+  },
+  {
+    id: 'e-en-20',
+    question: 'Choose the correct spelling:',
+    options: ['Necessary', 'Neccessary', 'Necesary', 'Neccecary'],
+    correctAnswer: 'Necessary',
+    language: 'en',
+    difficulty: 'hard',
+  },
+
   // Turkish Exercises
   {
     id: 't1',
@@ -259,6 +395,7 @@ export const exercises: Exercise[] = [
     options: ['Xayr', 'Salom', 'Rahmat', 'Iltimos'],
     correctAnswer: 'Salom',
     language: 'tr',
+    difficulty: 'easy',
   },
   {
     id: 't2',
@@ -266,6 +403,7 @@ export const exercises: Exercise[] = [
     options: ['Xush kelibsiz', 'Rahmat', 'Kechirasiz', 'Yaxshiman'],
     correctAnswer: 'Rahmat',
     language: 'tr',
+    difficulty: 'easy',
   },
   {
     id: 't3',
@@ -273,6 +411,7 @@ export const exercises: Exercise[] = [
     options: ['Daftar', 'Kitob', 'Qalam', 'Maktab'],
     correctAnswer: 'Kitob',
     language: 'tr',
+    difficulty: 'easy',
   },
   {
     id: 't4',
@@ -280,6 +419,7 @@ export const exercises: Exercise[] = [
     options: ['Suv', 'Sut', 'Choy', 'Sharbat'],
     correctAnswer: 'Suv',
     language: 'tr',
+    difficulty: 'easy',
   },
   {
     id: 't5',
@@ -287,6 +427,7 @@ export const exercises: Exercise[] = [
     options: ['Salomlashganda', 'Xayrlashganda', 'Ovqatlanayotganda', 'Uxlayotganda'],
     correctAnswer: 'Xayrlashganda',
     language: 'tr',
+    difficulty: 'easy',
   },
   {
     id: 't6',
@@ -294,6 +435,7 @@ export const exercises: Exercise[] = [
     options: ['Qora', 'Oq', 'Qizil', 'Sariq'],
     correctAnswer: 'Qizil',
     language: 'tr',
+    difficulty: 'easy',
   },
   {
     id: 't7',
@@ -301,6 +443,7 @@ export const exercises: Exercise[] = [
     options: ['Ota', 'Ona', 'Opa', 'Singil'],
     correctAnswer: 'Ona',
     language: 'tr',
+    difficulty: 'easy',
   },
   {
     id: 't8',
@@ -308,41 +451,184 @@ export const exercises: Exercise[] = [
     options: ['Ketish', 'Kelish', 'Borish', 'Qolish'],
     correctAnswer: 'Kelish',
     language: 'tr',
-  },
-  // IT Exercises
-  {
-    id: 'it-1',
-    question: 'HTML nima uchun ishlatiladi?',
-    options: ['Veb-sayt tuzilishi', 'Dizayn', 'Ma\'lumotlar bazasi', 'O\'yinlar'],
-    correctAnswer: 'Veb-sayt tuzilishi',
-    language: 'it',
+    difficulty: 'easy',
   },
   {
-    id: 'it-2',
-    question: 'Qaysi biri dasturlash tili emas?',
-    options: ['Python', 'Java', 'HTML', 'C++'],
-    correctAnswer: 'HTML',
-    language: 'it',
+    id: 't-tr-9',
+    question: '"Nasılsın?" savoliga qanday javob beriladi?',
+    options: ['İyiyim', 'Güle güle', 'Merhaba', 'Lütfen'],
+    correctAnswer: 'İyiyim',
+    language: 'tr',
+    difficulty: 'easy',
   },
   {
-    id: 'it-3',
-    question: 'CSS nima uchun javobgar?',
-    options: ['Logika', 'Tashqi ko\'rinish', 'Server', 'Xavfsizlik'],
-    correctAnswer: 'Tashqi ko\'rinish',
-    language: 'it',
+    id: 't-tr-10',
+    question: '"Ekmek" nima degani?',
+    options: ['Sut', 'Non', 'Suv', 'Tuxum'],
+    correctAnswer: 'Non',
+    language: 'tr',
+    difficulty: 'easy',
   },
   {
-    id: 'it-4',
-    question: 'JavaScript qayerda ishlaydi?',
-    options: ['Faqat serverda', 'Faqat brauzerda', 'Ham brauzer, ham serverda', 'Faqat mobil ilovalarda'],
-    correctAnswer: 'Ham brauzer, ham serverda',
-    language: 'it',
+    id: 't-tr-11',
+    question: 'Turk tilida "Men seni sevaman" qanday aytiladi?',
+    options: ['Seni seviyorum', 'Seni özledim', 'Seni bekliyorum', 'Seni biliyorum'],
+    correctAnswer: 'Seni seviyorum',
+    language: 'tr',
+    difficulty: 'medium',
   },
   {
-    id: 'it-5',
-    question: 'Dasturlashdagi xatolar nima deyiladi?',
-    options: ['Error', 'Bug', 'Mistake', 'Problem'],
-    correctAnswer: 'Bug',
+    id: 't-tr-12',
+    question: '"Okul" so\'zining ma\'nosi nima?',
+    options: ['Kasalxona', 'Maktab', 'Do\'kon', 'Bog\''],
+    correctAnswer: 'Maktab',
+    language: 'tr',
+    difficulty: 'medium',
+  },
+  {
+    id: 't-tr-13',
+    question: 'Turk tilida "Bugun" nima deyiladi?',
+    options: ['Dün', 'Yarın', 'Bugün', 'Şimdi'],
+    correctAnswer: 'Bugün',
+    language: 'tr',
+    difficulty: 'medium',
+  },
+  {
+    id: 't-tr-14',
+    question: '"Büyük" so\'zining teskarisi nima?',
+    options: ['Küçük', 'Geniş', 'Uzun', 'Kısa'],
+    correctAnswer: 'Küçük',
+    language: 'tr',
+    difficulty: 'medium',
+  },
+  {
+    id: 't-tr-15',
+    question: '"Yemek yemek" nima degani?',
+    options: ['Suv ichish', 'Ovqat yeyish', 'Uxlash', 'Yugurish'],
+    correctAnswer: 'Ovqat yeyish',
+    language: 'tr',
+    difficulty: 'medium',
+  },
+  {
+    id: 't-tr-16',
+    question: 'Turk tilida "Mening ismim..." qanday boshlanadi?',
+    options: ['Benim adım...', 'Senin adın...', 'Onun adı...', 'Bizim adımız...'],
+    correctAnswer: 'Benim adım...',
+    language: 'tr',
+    difficulty: 'medium',
+  },
+  {
+    id: 't-tr-17',
+    question: 'Qaysi biri turkcha "Rahmat" degani emas?',
+    options: ['Teşekkürler', 'Sağ ol', 'Eyvallah', 'Görüşürüz'],
+    correctAnswer: 'Görüşürüz',
+    language: 'tr',
+    difficulty: 'hard',
+  },
+  {
+    id: 't-tr-18',
+    question: '"Gözlerin çok güzel" gapining ma\'nosi nima?',
+    options: ['Ko\'zlaring juda chiroyli', 'Sochlaring juda chiroyli', 'Yuzing juda chiroyli', 'Ovozing juda chiroyli'],
+    correctAnswer: 'Ko\'zlaring juda chiroyli',
+    language: 'tr',
+    difficulty: 'hard',
+  },
+  {
+    id: 't-tr-19',
+    question: '"Hangi" so\'zi nima degani?',
+    options: ['Qachon', 'Qayerda', 'Qaysi', 'Nima uchun'],
+    correctAnswer: 'Qaysi',
+    language: 'tr',
+    difficulty: 'hard',
+  },
+  {
+    id: 't-tr-20',
+    question: '"Hoşça kal" qachon aytiladi?',
+    options: ['Uchrashganda', 'Xayrlashganda', 'Rahmat aytganda', 'Kechirim so\'raganda'],
+    correctAnswer: 'Xayrlashganda',
+    language: 'tr',
+    difficulty: 'hard',
+  },
+
+  // Math Exercises
+  {
+    id: 'm-1',
+    question: '2 + 2 * 2 necha bo\'ladi?',
+    options: ['8', '6', '4', '2'],
+    correctAnswer: '6',
     language: 'it',
+    difficulty: 'easy',
+  },
+  {
+    id: 'm-2',
+    question: 'Qaysi son tub son hisoblanadi?',
+    options: ['4', '6', '9', '7'],
+    correctAnswer: '7',
+    language: 'it',
+    difficulty: 'easy',
+  },
+  {
+    id: 'm-3',
+    question: 'Kvadratning tomoni 5 bo\'lsa, uning yuzi necha?',
+    options: ['20', '25', '15', '10'],
+    correctAnswer: '25',
+    language: 'it',
+    difficulty: 'easy',
+  },
+  {
+    id: 'm-4',
+    question: '15 ning 20 foizi necha?',
+    options: ['3', '5', '2', '4'],
+    correctAnswer: '3',
+    language: 'it',
+    difficulty: 'medium',
+  },
+  {
+    id: 'm-5',
+    question: 'Uchburchakning ichki burchaklari yig\'indisi necha gradus?',
+    options: ['90', '180', '360', '270'],
+    correctAnswer: '180',
+    language: 'it',
+    difficulty: 'easy',
+  },
+  {
+    id: 'm-6',
+    question: 'x + 5 = 12 bo\'lsa, x necha?',
+    options: ['7', '8', '6', '5'],
+    correctAnswer: '7',
+    language: 'it',
+    difficulty: 'easy',
+  },
+  {
+    id: 'm-7',
+    question: 'Doiraning yuzi formulasi qaysi?',
+    options: ['2πr', 'πr²', 'πd', 'bh/2'],
+    correctAnswer: 'πr²',
+    language: 'it',
+    difficulty: 'medium',
+  },
+  {
+    id: 'm-8',
+    question: '100 ning kvadrat ildizi necha?',
+    options: ['10', '20', '50', '5'],
+    correctAnswer: '10',
+    language: 'it',
+    difficulty: 'easy',
+  },
+  {
+    id: 'm-9',
+    question: 'Sinus 90 gradusda nechaga teng?',
+    options: ['0', '1', '0.5', '-1'],
+    correctAnswer: '1',
+    language: 'it',
+    difficulty: 'hard',
+  },
+  {
+    id: 'm-10',
+    question: 'Pifagor teoremasi qaysi?',
+    options: ['a+b=c', 'a²+b²=c²', 'a*b=c', 'a-b=c'],
+    correctAnswer: 'a²+b²=c²',
+    language: 'it',
+    difficulty: 'medium',
   },
 ];

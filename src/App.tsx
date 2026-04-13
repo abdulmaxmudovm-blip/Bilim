@@ -11,8 +11,9 @@ import { LessonCard } from "./components/LessonCard";
 import { ExerciseSection } from "./components/ExerciseSection";
 import { FunFactSection } from "./components/FunFactSection";
 import { AlphabetSection } from "./components/AlphabetSection";
-import { lessons, funFacts, exercises } from "./data";
-import { BookOpen, Globe2, GraduationCap, Languages } from "lucide-react";
+import { BookSection } from "./components/BookSection";
+import { lessons, funFacts, exercises, books } from "./data";
+import { BookOpen, Globe2, GraduationCap, Languages, Library } from "lucide-react";
 
 export default function App() {
   const [language, setLanguage] = useState<'en' | 'tr' | 'it'>('en');
@@ -20,6 +21,7 @@ export default function App() {
   const filteredLessons = lessons.filter(l => l.language === language);
   const filteredFacts = funFacts.filter(f => f.language === language);
   const filteredExercises = exercises.filter(e => e.language === language);
+  const filteredBooks = books.filter(b => b.language === language);
 
   return (
     <div className="min-h-screen text-zinc-900 font-sans selection:bg-primary/20 relative overflow-x-hidden">
@@ -65,6 +67,7 @@ export default function App() {
           <nav className="hidden md:flex gap-6 text-sm font-medium text-teal-700">
             <a href="#alphabet" className="hover:text-teal-900 transition-colors">Alifbo</a>
             <a href="#exercises" className="hover:text-teal-900 transition-colors">Mashqlar</a>
+            <a href="#books" className="hover:text-teal-900 transition-colors">Kitoblar</a>
             <a href="#facts" className="hover:text-teal-900 transition-colors">Faktlar</a>
           </nav>
         </div>
@@ -95,7 +98,7 @@ export default function App() {
             transition={{ delay: 0.1 }}
             className="text-6xl md:text-8xl font-black tracking-tight leading-[1.1] bg-clip-text text-transparent bg-gradient-to-b from-teal-900 to-teal-600"
           >
-            {language === 'en' ? 'Ingliz tilini' : language === 'tr' ? 'Turk tilini' : 'IT sohasini'} <br />
+            {language === 'en' ? 'Ingliz tilini' : language === 'tr' ? 'Turk tilini' : 'Matematikani'} <br />
             <span className="text-teal-600">noldan o'rganing</span>
           </motion.h1>
 
@@ -124,6 +127,11 @@ export default function App() {
             <AlphabetSection />
           </section>
         )}
+
+        {/* Books Section */}
+        <section id="books" className="scroll-mt-24">
+          <BookSection books={books} />
+        </section>
 
         {/* Interactive Section */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">

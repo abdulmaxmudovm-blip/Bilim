@@ -41,7 +41,7 @@ export function LanguageToggle({ language, setLanguage }: LanguageToggleProps) {
             : "text-teal-700 hover:bg-teal-200/50"
         }`}
       >
-        IT Sohasi
+        Matematika
       </Button>
     </div>
   );
